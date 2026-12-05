@@ -1,0 +1,13 @@
+{
+  "name": "echoonce",
+  "version": "1.0.0",
+  "description": "EchoOnce Payment Operations & Webhook Reliability Platform",
+  "type": "module",
+  "scripts": {
+    "build": "echo 'EchoOnce build complete'"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "@netlify/functions": "^3.0.0"
+  }
+}

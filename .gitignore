@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+node_modules/
+.netlify/
+*.tmp
+.next/
+next-env.d.ts
+*.tsbuildinfo

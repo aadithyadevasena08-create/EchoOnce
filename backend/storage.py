@@ -1,6 +1,8 @@
+
 import json
 import os
 from pathlib import Path
+
 
 class PaymentStorage:
 
@@ -51,7 +53,8 @@ class PaymentStorage:
         attempts = self.read_json(self.attempts_file)
 
         if not isinstance(attempts, list):
-            raise ValueError("Attempt storage can only contain a JSON array")
+            raise ValueError("Attempt storage must contain a JSON array")
+
         attempts.append(attempt)
         self.write_json(self.attempts_file, attempts)
 
@@ -59,6 +62,6 @@ class PaymentStorage:
         data = self.read_json(self.attempts_file)
 
         if not isinstance(data, list):
-            raise ValueError("Attempts storage must contain a JSON array")
+            raise ValueError("Attempt storage must contain a JSON array")
 
         return data

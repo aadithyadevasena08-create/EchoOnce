@@ -1,0 +1,44 @@
+[build]
+  publish = "frontend"
+  functions = "netlify/functions"
+
+# Route API endpoints directly to the serverless function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/api/health"
+  status = 200
+
+[[redirects]]
+  from = "/summary"
+  to = "/.netlify/functions/api/summary"
+  status = 200
+
+[[redirects]]
+  from = "/events"
+  to = "/.netlify/functions/api/events"
+  status = 200
+
+[[redirects]]
+  from = "/attempts"
+  to = "/.netlify/functions/api/attempts"
+  status = 200
+
+[[redirects]]
+  from = "/webhook"
+  to = "/.netlify/functions/api/webhook"
+  status = 200
+
+[[redirects]]
+  from = "/retry"
+  to = "/.netlify/functions/api/retry"
+  status = 200
+
+[[redirects]]
+  from = "/reset"
+  to = "/.netlify/functions/api/reset"
+  status = 200

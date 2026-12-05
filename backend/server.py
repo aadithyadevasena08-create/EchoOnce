@@ -1,9 +1,12 @@
+
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 
 from processor import PaymentProcessor
 
+
 processor = PaymentProcessor()
+
 
 class PaymentServer(BaseHTTPRequestHandler):
 
@@ -83,6 +86,32 @@ class PaymentServer(BaseHTTPRequestHandler):
             content_length = int(
                 self.headers.get("Content-Length", 0)
             )
+
+            try:
+                body = self.rfile.read(content_length)
+                data = json.loads(body.decode())
+
+                event_id = data.get("event_id")
+
+                if not isinstance(event_id, str) or not event_id.strip():
+                    self.send_json(400, {
+                        "status": "error",
+                        "message": "Valid event_id is required"
+                    })
+                else:
+                    status, response = processor.retry_event(
+                        event_id.strip()
+                    )
+                    self.send_json(status, response)
+
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                self.send_json(400, {
+                    "status": "error",
+                    "message": "Invalid JSON"
+                })
+
+        elif self.path == "/retry":
+            content_length = int(self.headers.get("Content-Length", 0))
 
             try:
                 body = self.rfile.read(content_length)

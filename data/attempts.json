@@ -1,0 +1,82 @@
+[
+    {
+        "attempt_id": "071ff945-7464-4dae-8d4e-769d902612d0",
+        "event_id": "evt_test_001",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "processed",
+        "http_status": 200,
+        "message": "Payment processed successfully",
+        "timestamp": "2026-11-22T08:15:53.822839+00:00"
+    },
+    {
+        "attempt_id": "3d56facc-16dc-4920-991d-c9ac63104030",
+        "event_id": "evt_test_001",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "duplicate",
+        "http_status": 200,
+        "message": "Duplicate event ignored. Nothing was charged again.",
+        "timestamp": "2026-11-22T08:16:03.622332+00:00"
+    },
+    {
+        "attempt_id": "035acc51-7873-4bff-89a1-3139ec866666",
+        "event_id": "evt_test_008",
+        "amount": 123,
+        "currency": "INR",
+        "status": "processed",
+        "http_status": 200,
+        "message": "Payment processed successfully",
+        "timestamp": "2026-11-22T13:25:27.774821+00:00"
+    },
+    {
+        "attempt_id": "3b4738a6-c4d5-4e24-9cff-5e185d17b493",
+        "event_id": "evt_test_008",
+        "amount": 123,
+        "currency": "INR",
+        "status": "duplicate",
+        "http_status": 200,
+        "message": "Duplicate event ignored. Nothing was charged again.",
+        "timestamp": "2026-11-22T13:25:29.528894+00:00"
+    },
+    {
+        "attempt_id": "23d6da98-650a-44f8-b773-fa54856fad31",
+        "event_id": "evt_retry_001",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "failed",
+        "http_status": 503,
+        "message": "Simulated temporary processing failure",
+        "timestamp": "2026-11-22T14:01:14.736674+00:00"
+    },
+    {
+        "attempt_id": "bcfd1811-b22e-4df6-929e-4fe9f00b0262",
+        "event_id": "evt_retry_001",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "processed",
+        "http_status": 200,
+        "message": "Payment processed successfully",
+        "timestamp": "2026-11-22T14:02:44.807963+00:00"
+    },
+    {
+        "attempt_id": "a0f3105a-4c11-4915-b010-4a1f592f2f0b",
+        "event_id": "evt_retry_001",
+        "amount": 49900,
+        "currency": "INR",
+        "status": "duplicate",
+        "http_status": 200,
+        "message": "Duplicate event ignored. Nothing was charged again.",
+        "timestamp": "2026-11-22T14:02:47.489680+00:00"
+    },
+    {
+        "attempt_id": "74b3d033-39fb-45c1-b4d4-4f4cbfe8cae0",
+        "event_id": "evt_1234",
+        "amount": 12345,
+        "currency": "INR",
+        "status": "processed",
+        "http_status": 200,
+        "message": "Payment processed successfully",
+        "timestamp": "2026-11-24T14:57:44.822019+00:00"
+    }
+]

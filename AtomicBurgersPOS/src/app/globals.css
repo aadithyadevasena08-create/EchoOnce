@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #111113;
+  --bg-surface: #1A1A1E;
+  --bg-elevated: #222228;
+  --bg-input: #16161A;
+  --border-subtle: #2C2C34;
+  --border-strong: #3B3B46;
+
+  --text-primary: #F6F4EF;
+  --text-secondary: #A1A09A;
+  --text-muted: #706F6B;
+
+  --accent-orange: #FF5A1F;
+  --accent-orange-hover: #E04810;
+  --accent-orange-soft: rgba(255, 90, 31, 0.14);
+
+  --status-veg: #4EA868;
+  --status-nonveg: #E5484D;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  background-color: #09090B;
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  overscroll-behavior-y: contain;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes welcomeMarkIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes welcomeTextIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeRuleIn {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-welcome-mark {
+  animation: welcomeMarkIn 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-welcome-text {
+  opacity: 0;
+  animation: welcomeTextIn 380ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+}
+
+.animate-welcome-rule {
+  opacity: 0;
+  transform-origin: center;
+  animation: welcomeRuleIn 360ms cubic-bezier(0.22, 1, 0.36, 1) 340ms forwards;
+}
+
+.animate-welcome-sub {
+  opacity: 0;
+  animation: welcomeTextIn 340ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
+}
+
+.animate-card-enter {
+  animation: cardEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-welcome-text,
+  .animate-welcome-rule,
+  .animate-welcome-sub {
+    opacity: 1 !important;
+  }
+}

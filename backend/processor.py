@@ -25,11 +25,11 @@ class PaymentProcessor:
             "message": message,
             "timestamp": datetime.now(timezone.utc).isoformat()
         }
-        #This adds the attemp to the storage file
+
         self.storage.add_attempt(attempt)
 
     def process_event(self, event):
-        #Checks whether the event is a json object or not
+
         if not isinstance(event, dict):
             self.record_attempt(
                 None, None, None, "invalid", 400,
@@ -44,7 +44,6 @@ class PaymentProcessor:
         amount = event.get("amount")
         currency = event.get("currency")
 
-        #This checks the event_id
         if not isinstance(event_id, str) or not event_id.strip():
             self.record_attempt(
                 None, amount, currency, "invalid", 400,
@@ -57,8 +56,7 @@ class PaymentProcessor:
 
         event_id = event_id.strip()
 
-        #Checks whether amount is int or not.
-        if not isinstance(amount, int) or amount <= 0:
+        if isinstance(amount, bool) or not isinstance(amount, int) or amount <= 0:
             self.record_attempt(
                 event_id, amount, currency, "invalid", 400,
                 "Amount must be a positive integer in paise"
@@ -67,7 +65,7 @@ class PaymentProcessor:
                 "status": "error",
                 "message": "Amount must be a positive integer in paise"
             }
-        
+
         if not isinstance(currency, str) or not re.fullmatch(r"[A-Z]{3}", currency):
             self.record_attempt(
                 event_id, amount, currency, "invalid", 400,
@@ -77,8 +75,7 @@ class PaymentProcessor:
                 "status": "error",
                 "message": "Currency must be a valid three-letter uppercase code"
             }
-        
-        #Now proceeding with checking of the event
+
         with self.lock:
 
             if event_id in self.processed_events:
@@ -131,8 +128,24 @@ class PaymentProcessor:
                     "event_id": event_id,
                     "retryable": True
                 }
+            if event.get("simulate_failure") is True:
+                message = "Simulated temporary processing failure"
 
-            #If no error till now, the event is processed.
+                self.record_attempt(
+                    event_id,
+                    amount,
+                    currency,
+                    "failed",
+                    503,
+                    message
+                )
+
+                return 503, {
+                    "status": "failed",
+                    "message": message,
+                    "event_id": event_id,
+                    "retryable": True
+                }
             result = {
                 "event_id": event_id,
                 "amount": amount,
@@ -159,11 +172,41 @@ class PaymentProcessor:
     def retry_event(self, event_id):
         attempts = self.storage.load_attempts()
 
-        failed_attempt = False
-        for attempt in reversed(attempts):
-            if (attempt["status"]=="failed" and attempt["event_id"]==event_id):
-                failed_attempt = attempt
-                
+        failed_attempt = next(
+            (
+                attempt for attempt in reversed(attempts)
+                if attempt["event_id"] == event_id
+                and attempt["status"] == "failed"
+            ),
+            None
+        )
+
+        if not failed_attempt:
+            return 404, {
+                "status": "error",
+                "message": "No retryable failed attempt found"
+            }
+
+        event = {
+            "id": failed_attempt["event_id"],
+            "amount": failed_attempt["amount"],
+            "currency": failed_attempt["currency"]
+        }
+
+        return self.process_event(event)
+    
+    def retry_event(self, event_id):
+        attempts = self.storage.load_attempts()
+
+        failed_attempt = next(
+            (
+                attempt for attempt in reversed(attempts)
+                if attempt["event_id"] == event_id
+                and attempt["status"] == "failed"
+            ),
+            None
+        )
+
         if not failed_attempt:
             return 404, {
                 "status": "error",
@@ -192,3 +235,38 @@ class PaymentProcessor:
         total_amount = sum(
             event["amount"] for event in successful_events
         )
+
+        duplicate_attempts = sum(
+            1 for attempt in attempts
+            if attempt["status"] == "duplicate"
+        )
+
+        failed_attempts = sum(
+            1 for attempt in attempts
+            if attempt["status"] in ["invalid", "conflict", "failed"]
+        )
+
+        return {
+            "total_processed_events": len(successful_events),
+            "total_successful_amount": total_amount,
+            "duplicate_attempts": duplicate_attempts,
+            "failed_attempts": failed_attempts,
+            "total_attempts": len(attempts)
+        }
+
+    def reset_data(self):
+        with self.lock:
+            self.storage.write_json(
+                self.storage.processed_file, {}
+            )
+
+            self.storage.write_json(
+                self.storage.attempts_file, []
+            )
+
+            self.processed_events.clear()
+
+        return {
+            "status": "success",
+            "message": "All test data has been reset"
+        }
