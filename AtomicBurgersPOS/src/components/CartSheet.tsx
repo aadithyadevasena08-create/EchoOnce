@@ -15,7 +15,6 @@ import {
   CheckCircle2,
   RefreshCw,
   XCircle,
-  Info,
 } from 'lucide-react';
 import { PaymentAttempt, PaymentMethod, SimulationMode } from '@/types/pos';
 import { usePos } from '@/context/PosContext';
@@ -225,14 +224,6 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
 
           {step === 'checkout' && (
             <div className="space-y-4">
-              {/* Demo Disclaimer */}
-              <div className="p-3 rounded-xl bg-[#FF5A1F]/10 border border-[#FF5A1F]/30 flex items-start gap-2.5">
-                <Info className="w-4 h-4 text-[#FF5A1F] shrink-0 mt-0.5" />
-                <p className="text-[12px] text-[#F6F4EF] leading-relaxed">
-                  <strong>Frontend Demo:</strong> Demonstrates idempotent checkout states with a locked UUID. No real payment is processed.
-                </p>
-              </div>
-
               {/* Locked Idempotency Key */}
               <div className="p-3 rounded-xl bg-[#16161A] border border-[#2C2C34]">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-[#706F6B] block mb-1">
@@ -305,9 +296,9 @@ export function CartSheet({ open, onClose }: CartSheetProps) {
                 </p>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'normal' as const, label: 'Normal (201)' },
+                    { id: 'normal' as const, label: 'Normal (200)' },
                     { id: 'duplicate' as const, label: 'Dup (200)' },
-                    { id: 'fail' as const, label: 'Fail (500)' },
+                    { id: 'fail' as const, label: 'Fail (503)' },
                   ].map((m) => (
                     <button
                       key={m.id}
